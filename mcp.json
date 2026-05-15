@@ -1,0 +1,12 @@
+{
+    "mcpServers": {
+        "reddit-mcp-server": {
+            "command": "${workspaceFolder}\\.venv\\Scripts\\reddit-mcp-server.exe",
+            "args": [
+                "--transport",
+                "stdio"
+            ],
+            "env": {}
+        }
+    }
+}

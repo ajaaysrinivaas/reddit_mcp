@@ -1,0 +1,22 @@
+[project]
+name = "reddit-mcp-server"
+version = "0.1.0"
+description = "MCP server for interacting with Reddit via public JSON endpoints and Playwright"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastmcp>=3.0.0",
+    "aiohttp>=3.12.13",
+    "patchright>=1.40.0",
+    "python-dotenv>=1.1.1",
+]
+
+[project.scripts]
+reddit-mcp-server = "reddit_mcp_server.cli_main:main"
+
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["reddit_mcp_server*"]

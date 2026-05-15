@@ -1,0 +1,13 @@
+{
+    "servers": {
+        "reddit-mcp-server": {
+            "type": "stdio",
+            "command": "reddit-mcp-server",
+            "args": [
+                "--transport",
+                "stdio"
+            ],
+            "env": {}
+        }
+    }
+}
