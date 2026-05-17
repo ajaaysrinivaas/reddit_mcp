@@ -10,7 +10,7 @@ tags: ["reddit", "pattern-analysis", "user-insights", "community-analysis"]
 
 ## Purpose
 
-Analyze Reddit communities (subreddits) or users via MCP tool calls. Extract and document patterns (no content generation). Save patterns-only document to `/data/<target>_patterns_<date>.md` for use by Content Humanizer skill.
+Analyze Reddit communities (subreddits) or users via MCP tool calls. Extract and document patterns, without generating final content. Save a patterns-only document to `/data/<target>_patterns_<date>.md` for use by the Content Humanizer skill.
 
 ## Execution
 
@@ -22,15 +22,16 @@ Analyze Reddit communities (subreddits) or users via MCP tool calls. Extract and
 
 **For Subreddits:**
 ```
-mcp_reddit-mcp-se_get_subreddit_posts_mcp(subreddit, category="hot", limit=20)
-mcp_reddit-mcp-se_get_subreddit_posts_mcp(subreddit, category="top", time_filter="month", limit=15)
-mcp_reddit-mcp-se_get_post_thread_mcp(post_id, comment_limit=10) — for 2-3 top posts
+get_subreddit_posts(subreddit, category="hot", limit=20)
+get_subreddit_posts(subreddit, category="top", limit=15)
+search_subreddit(subreddit, query, sort="top", time_filter="month", limit=15)
+get_post_thread(post_id, comment_limit=10) — for 2-3 top posts
 ```
 
 **For Users:**
 ```
-mcp_reddit-mcp-se_get_user_profile_mcp(username)
-mcp_reddit-mcp-se_get_user_activity_mcp(username, activity_type="overview", limit=30)
+get_user_profile(username)
+get_user_activity(username, activity_type="overview", limit=30)
 ```
 
 ### Step 3: Extract Patterns
@@ -101,7 +102,7 @@ mcp_reddit-mcp-se_get_user_activity_mcp(username, activity_type="overview", limi
 - **Don't**: [what to avoid]
 
 ## Next Step
-Use patterns file with Content Humanizer skill to transform user drafts.
+Use the patterns file with the Content Humanizer skill to transform user drafts.
 ```
 
 ---
@@ -120,10 +121,11 @@ Use patterns file with Content Humanizer skill to transform user drafts.
 
 | Tool | Purpose |
 |------|---------|
-| `mcp_reddit-mcp-se_get_subreddit_posts_mcp` | Fetch hot/top posts |
-| `mcp_reddit-mcp-se_get_post_thread_mcp` | Fetch post + comments |
-| `mcp_reddit-mcp-se_get_user_profile_mcp` | Fetch user karma/profile |
-| `mcp_reddit-mcp-se_get_user_activity_mcp` | Fetch user posts/comments |
+| `search_subreddit` | Search within a subreddit |
+| `get_subreddit_posts` | Fetch hot/new/top/rising posts |
+| `get_post_thread` | Fetch post + comments |
+| `get_user_profile` | Fetch user karma/profile |
+| `get_user_activity` | Fetch user posts/comments |
 
 ---
 
@@ -197,7 +199,7 @@ Use patterns file with Content Humanizer skill to transform user drafts.
 ## Quick Start
 
 ```
-Analyze r/[subreddit] for patterns → Fetch data → Extract patterns → Save to /data/
+Analyze r/[subreddit] or u/[username] for patterns → Fetch data → Extract patterns → Save to /data/
 ```
 
 Invoke with:

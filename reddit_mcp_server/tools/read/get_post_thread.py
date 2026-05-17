@@ -42,4 +42,4 @@ async def get_post_thread(
     # /comments returns a list of two listings, not a dict
     if isinstance(raw, list):
         return parse_comments_thread(raw)  # type: ignore
-    return {}
+    return {"comments": []}

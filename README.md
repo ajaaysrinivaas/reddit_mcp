@@ -41,6 +41,8 @@ Optional transports:
 reddit-mcp-server --transport http
 reddit-mcp-server --transport sse
 reddit-mcp-server --transport streamable-http
+reddit-mcp-server --log-level DEBUG
+reddit-mcp-server --version
 ```
 
 Default transport is `stdio`, which is the recommended mode for MCP clients.
@@ -94,5 +96,4 @@ reddit_mcp_server/
 
 ## Notes
 
-- The repo currently contains documentation references to authenticated write tools, but those tools are not implemented in the current package.
 - The server trims long post bodies and comment bodies to keep responses compact for LLM usage.

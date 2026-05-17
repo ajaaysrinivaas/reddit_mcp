@@ -1,6 +1,6 @@
 ---
 name: "reddit-content-humanizer"
-description: "Turn your rough draft into a real Reddit post or DM that fits the patterns found by Pattern Identifier, keeping your voice authentic"
+description: "Turn your rough draft into a Reddit post or comment that fits the patterns found by Pattern Identifier, keeping your voice authentic"
 category: "content-creation"
 workspace-scoped: true
 tags: ["reddit", "humanization", "content-refinement", "pattern-matching"]
@@ -11,13 +11,15 @@ relatedSkills: ["reddit-pattern-identifier"]
 
 ## What This Does
 
-Takes your raw draft and turns it into an authentic Reddit post or DM that fits the patterns found by Pattern Identifier. The process: read the patterns, apply them to your draft, keep your voice real, and save the result.
+Takes your raw draft and turns it into an authentic Reddit post or comment that fits the patterns found by Pattern Identifier. The process is file-driven: read the patterns file, apply those patterns to your draft, keep your voice real, and save the result back into the same file.
 
 ## What You Need
 
 1. **Patterns file**: `/data/<target>_patterns_<date>.md` (from Pattern Identifier)
 2. **Your draft**: Raw thoughts or ideas (any format works)
-3. **Format type**: Post or DM (you pick or we figure it out from patterns)
+3. **Format type**: Post or comment (you pick or we figure it out from patterns)
+
+If the patterns file is stale, rerun Pattern Identifier first so the rewrite is based on current community behavior.
 
 ## Step 1: Pull Out the Patterns
 
@@ -65,7 +67,7 @@ Update `/data/<target>_patterns_<date>.md` (the same file from Pattern Identifie
 ## Generated Content
 
 ### Type
-[Reddit Post | Direct Message | Comment]
+[Reddit Post | Comment]
 
 ### Title
 [Humanized title matching identified patterns]
@@ -80,9 +82,7 @@ Update `/data/<target>_patterns_<date>.md` (the same file from Pattern Identifie
 - **Real or fake**: [genuine to this community/user? yes/no]
 
 ### Status
-- **Status**: Ready for review / Ready to post / Posted
-- **Posted on**: [date if posted]
-- **Reddit URL**: [link if posted]
+- **Status**: Ready for review / Finalized
 ```
 
 ---
@@ -147,9 +147,9 @@ amazing for 6 months and then suddenly... isn't?
    - Adds "Generated Content" section
    - You review and ask for changes if needed
 
-4. **You post it**:
-   - Copy the content
-   - Post to Reddit or DM yourself
+4. **You use it**:
+   - Copy the content into your own workflow
+   - Post or reuse it manually if you choose
    - Update the status in the file
 
 ---

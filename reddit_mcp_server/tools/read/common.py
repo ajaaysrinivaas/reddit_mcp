@@ -60,7 +60,7 @@ def parse_listing_posts(raw: Dict[str, Any]) -> List[Dict[str, Any]]:
 
 def parse_comments_thread(raw: List[Dict[str, Any]]) -> Dict[str, Any]:
     """Parse the two-element list returned by /comments/{id}.json."""
-    result: Dict[str, Any] = {}
+    result: Dict[str, Any] = {"comments": []}
 
     # First element: the post listing
     if raw and len(raw) > 0:
