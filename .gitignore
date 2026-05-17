@@ -62,6 +62,7 @@ logs/
 reddit_session.json
 browser_cookies.json
 .playwright/
+data/*.md
 
 # OS
 .DS_Store

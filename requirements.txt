@@ -1,4 +1,2 @@
 fastmcp>=3.0.0
 aiohttp>=3.12.13
-patchright>=1.40.0
-python-dotenv>=1.1.1

@@ -1,14 +1,12 @@
 [project]
 name = "reddit-mcp-server"
 version = "0.1.0"
-description = "MCP server for interacting with Reddit via public JSON endpoints and Playwright"
+description = "MCP server for querying Reddit data via public JSON API endpoints"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "fastmcp>=3.0.0",
     "aiohttp>=3.12.13",
-    "patchright>=1.40.0",
-    "python-dotenv>=1.1.1",
 ]
 
 [project.scripts]
